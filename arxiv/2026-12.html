@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arXiv Curator | 2026-12</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for LaTeX Rendering (Core Library Only) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMcAXPbeZQMNlbAEQZdjeEqQeeyLSpPDayciONa03urlgXHzX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .prose { max-width: 65ch; }
+        .prose p { margin-top: 0; margin-bottom: 1em; }
+        .reason-card { transition: background-color 0.2s ease-in-out; }
+        .reason-card:hover { background-color: var(--brand-50); }
+        :root {
+            --brand-50: #f8f1f7;
+            --brand-100: #f2e7f0;
+            --brand-200: #e4cde1;
+            --brand-400: #b072aa;
+            --brand-600: #8a4487;
+            --brand-700: #7a3265;
+            --brand-800: #652754;
+            --brand-900: #512147;
+        }
+        .control-btn.active {
+            background-color: var(--brand-700);
+            color: white;
+            box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+        }
+        .pagination-btn {
+            min-width: 2.5rem; /* 40px */
+        }
+        .pagination-btn.active {
+            background-color: var(--brand-700);
+            border-color: var(--brand-700);
+            color: white;
+            font-weight: 600;
+        }
+        /* Purple theme overrides */
+        .text-blue-400 { color: var(--brand-400) !important; }
+        .text-blue-600 { color: var(--brand-600) !important; }
+        .text-blue-700 { color: var(--brand-700) !important; }
+        .text-blue-800 { color: var(--brand-800) !important; }
+        .text-blue-900 { color: var(--brand-900) !important; }
+        .hover\:text-blue-600:hover { color: var(--brand-600) !important; }
+        .hover\:text-blue-700:hover { color: var(--brand-700) !important; }
+        .bg-blue-50 { background-color: var(--brand-50) !important; }
+        .bg-blue-100 { background-color: var(--brand-100) !important; }
+        .bg-blue-200 { background-color: var(--brand-200) !important; }
+        .hover\:bg-blue-200:hover { background-color: var(--brand-200) !important; }
+        .border-blue-200 { border-color: var(--brand-200) !important; }
+        .focus\:ring-blue-500:focus { --tw-ring-color: var(--brand-600) !important; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="text-gray-800">
+
+    <div>
+        <!-- Mobile header with Hamburger Menu -->
+        <div class="sticky top-0 z-10 flex items-center justify-between bg-white p-4 border-b border-gray-200 md:hidden">
+            <h1 class="text-xl font-bold text-gray-900">arXiv Curator</h1>
+            <button id="hamburger-btn" class="p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+
+        <div class="relative flex min-h-screen">
+            <!-- Sidebar Navigation (Now an overlay on all screen sizes) -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+            <nav id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 p-4 md:p-6 transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-gray-900">arXiv Curator</h1>
+                    <button id="close-sidebar-btn" class="p-2">
+                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Archives</h2>
+                <div class="space-y-2">
+                    
+                    <details class="border border-gray-200 rounded-lg overflow-hidden" open>
+                        <summary class="flex items-center justify-between px-3 py-2 cursor-pointer text-sm font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100">
+                            <span>2026</span>
+                            <span class="text-xs text-gray-500">12 months</span>
+                        </summary>
+                        <ul class="space-y-1 px-2 pb-2 pt-1">
+                            
+                            <li>
+                                <a href="2026-12.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        bg-blue-100 text-blue-700 font-semibold
+                                    ">
+                                    2026-12
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-11.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-11
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-10.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-10
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-09.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-09
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-08.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-08
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-07.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-07
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-06.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-06
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-05.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-05
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-04.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-04
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-03.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-03
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-02.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-02
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2026-01.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2026-01
+                                </a>
+                            </li>
+                            
+                        </ul>
+                    </details>
+                    
+                    <details class="border border-gray-200 rounded-lg overflow-hidden" >
+                        <summary class="flex items-center justify-between px-3 py-2 cursor-pointer text-sm font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100">
+                            <span>2025</span>
+                            <span class="text-xs text-gray-500">12 months</span>
+                        </summary>
+                        <ul class="space-y-1 px-2 pb-2 pt-1">
+                            
+                            <li>
+                                <a href="2025-12.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-12
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-11.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-11
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-10.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-10
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-09.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-09
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-08.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-08
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-07.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-07
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-06.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-06
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-05.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-05
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-04.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-04
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-03.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-03
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-02.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-02
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2025-01.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2025-01
+                                </a>
+                            </li>
+                            
+                        </ul>
+                    </details>
+                    
+                    <details class="border border-gray-200 rounded-lg overflow-hidden" >
+                        <summary class="flex items-center justify-between px-3 py-2 cursor-pointer text-sm font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100">
+                            <span>2024</span>
+                            <span class="text-xs text-gray-500">5 months</span>
+                        </summary>
+                        <ul class="space-y-1 px-2 pb-2 pt-1">
+                            
+                            <li>
+                                <a href="2024-11.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2024-11
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2024-10.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2024-10
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2024-09.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2024-09
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2024-07.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2024-07
+                                </a>
+                            </li>
+                            
+                            <li>
+                                <a href="2024-05.html" class="block px-3 py-2 rounded-md text-sm font-medium
+                                    
+                                        text-gray-600 hover:bg-gray-100 hover:text-gray-900
+                                    ">
+                                    2024-05
+                                </a>
+                            </li>
+                            
+                        </ul>
+                    </details>
+                    
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-4 md:p-10">
+                <!-- Desktop Menu Button -->
+                <button id="desktop-hamburger-btn" class="hidden md:block fixed top-6 left-6 z-30 p-2 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <div class="max-w-7xl mx-auto">
+                    <header class="mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900">Papers for 2026-12</h2>
+                        <div class="text-sm text-gray-500 mt-2 space-y-1">
+                            <p>Latest submission: <time datetime="2026-12-02">2026-12-02</time></p>
+                            
+                        </div>
+                    </header>
+
+                    <!-- Controls Section -->
+                    <div id="controls-container" class="mb-8 p-4 bg-white rounded-lg shadow-sm border border-gray-200 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-8 gap-4">
+                            <div class="md:col-span-7">
+                                <label for="search-input" class="text-sm font-semibold text-gray-700 mb-2 block">Search Papers</label>
+                                <input type="text" id="search-input" placeholder="Search by title, author, abstract..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="items-per-page" class="text-sm font-semibold text-gray-700 mb-2 block">Items per page</label>
+                                <select id="items-per-page" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                    <option value="1000">All</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sorting -->
+                        <div id="sort-container">
+                            <h4 class="text-sm font-semibold text-gray-700 mb-2">Sort by:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                 <button class="control-btn sort-btn bg-gray-200 text-gray-700 text-xs font-medium px-3 py-1 rounded-full hover:bg-gray-300 active" data-sort-by="score">LLM Score</button>
+                                 <button class="control-btn sort-btn bg-gray-200 text-gray-700 text-xs font-medium px-3 py-1 rounded-full hover:bg-gray-300" data-sort-by="date">Date</button>
+                            </div>
+                        </div>
+
+                        <!-- Filters -->
+                        <div id="filter-container">
+                            <div class="mb-4">
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Filter by Category:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-700 mb-2">Filter by Keyword:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <button id="clear-filters" class="mt-4 text-xs text-blue-600 hover:underline">Clear All Filters</button>
+                    </div>
+
+
+                    <div id="papers-list" class="space-y-8">
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.00999v1" target="_blank" class="hover:text-blue-600">Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.00999v1&paper_details=Like%20paper%3A%20Coefficient-space%20computation%20and%20arithmetic%20tensor%20complexity%3A%20Deterministic%20algorithms%2C%20integral%20descent%2C%20and%20smoothability" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-00999v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Karthik Sheshadri
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Karthik%20Sheshadri"
+                                           target="_blank" title="Follow Karthik Sheshadri" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.00999v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-00999-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.00999v1" data-title="Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability"
+                                        data-authors="Karthik Sheshadri" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-00999-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Fast identity tests give alternatives between Boolean and arithmetic circuit lower bounds. If VP $\ne$ VNP, as two manuscripts announce, any alternative whose arithmetic branch follows from it says nothing about Boolean circuits. We prove one whose arithmetic branch lies beyond their quasipolynomial bounds: either NEXP $\not\subseteq$ P/poly, or for some $δ>0$ the $m\times m$ permanent needs circuits over $\mathbb Q$ of bit length or degree $2^{m^δ}$ for infinitely many $m$. Our identity test decides whether a set-multilinear integer circuit with $d$ groups of $m$ variables is zero in deterministic time $m^{εd}$ times a polynomial for every $ε>0$, improving the exponent $5d/6$, by computing the sum of the squares of its coefficients with recent subexponential algorithms for contracting tensor networks. We count solutions of polynomially many bilinear parity conditions on the halves of an $n$-bit input in time $2^{n-Ω(n/\log n)}$, and conclude that QuasiNP has no circuits of size $n^{(\log n)^k}$ made of one exact majority gate over parities of products of circuits on the halves. Over finite fields we give tests in restricted regimes and reduce the general case to an explicit generator.   Exact arithmetic also changes tensor complexity. Over a discrete valuation ring, producing powers of one diagonal tensor from another costs $((1+\sqrt2)/2)^n$, while its fraction and residue fields both see cost one. Asymptotic rank over a ring is unchanged by pure extensions, and Strassen's asymptotic spectrum maps onto the ring's Berkovich spectrum. Multiplication in a finite free algebra of rank $r\le10$ over any ring has optimal asymptotic rank when its fibers are smoothable. We find the Hilbert functions $(1,e,\binom{e+1}{2},g)$, $e\ge5$, whose algebras are all smoothable: $g\le3$ and $g\ge\binom{e+2}{3}-e-3$, in characteristic 0 and outside finitely many primes.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.01208v1" target="_blank" class="hover:text-blue-600">Quantics tensor trains with exchange symmetry: Ground states and dynamics of the hydrogen molecule</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.01208v1&paper_details=Like%20paper%3A%20Quantics%20tensor%20trains%20with%20exchange%20symmetry%3A%20Ground%20states%20and%20dynamics%20of%20the%20hydrogen%20molecule" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-01208v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Qian-Can Chen
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Qian-Can%20Chen"
+                                           target="_blank" title="Follow Qian-Can Chen" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Yue Qiu
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Yue%20Qiu"
+                                           target="_blank" title="Follow Yue Qiu" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Ian P. McCulloch
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Ian%20P.%20McCulloch"
+                                           target="_blank" title="Follow Ian P. McCulloch" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Chia-Min Chung
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Chia-Min%20Chung"
+                                           target="_blank" title="Follow Chia-Min Chung" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.01208v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-01208-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.01208v1" data-title="Quantics tensor trains with exchange symmetry: Ground states and dynamics of the hydrogen molecule"
+                                        data-authors="Qian-Can Chen and Yue Qiu and Ian P. McCulloch and Chia-Min Chung" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-01208-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Quantics tensor trains represent wave functions on exponentially fine real-space grids at a cost that grows only logarithmically with the number of grid points. However, to describe identical particles, the exchange symmetry has to be imposed properly. We show that the exchange parity of two identical particles can be encoded as a $\mathbb{Z}_2$ quantum number of the tensor train, so that the symmetric or the antisymmetric sector is selected exactly. We benchmark the method on the low-energy eigenstates and the real-time dynamics of the hydrogen molecule. Within the Born-Oppenheimer (BO) approximation, we obtain the singlet ground state and the lowest triplet state in their respective parity sectors, with energy errors of about $10^{-5}$ hartree at representative bond lengths. Beyond the BO approximation, we treat the protons as quantum particles, which resolves the nuclear zero-point energy and the proton density. For the real-time dynamics in a laser pulse, the weak-field response is accurately captured with a modest bond dimension, in excellent agreement with time-dependent full configuration interaction. In a strong field, which remains challenging for existing methods, our approach provides converged results up to intermediate times and captures the ionized part of the wave function, which contributes substantially to the induced dipole. Our results provide a reliable benchmark for other approaches, such as neural-network wave functions.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.01220v1" target="_blank" class="hover:text-blue-600">Gauged optimization of locally purified density operators</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.01220v1&paper_details=Like%20paper%3A%20Gauged%20optimization%20of%20locally%20purified%20density%20operators" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-01220v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Yilun Yang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Yilun%20Yang"
+                                           target="_blank" title="Follow Yilun Yang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Runze Chi
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Runze%20Chi"
+                                           target="_blank" title="Follow Runze Chi" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Hao-En Li
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Hao-En%20Li"
+                                           target="_blank" title="Follow Hao-En Li" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Lin Lin
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Lin%20Lin"
+                                           target="_blank" title="Follow Lin Lin" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.01220v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-01220-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.01220v1" data-title="Gauged optimization of locally purified density operators"
+                                        data-authors="Yilun Yang and Runze Chi and Hao-En Li and Lin Lin" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-01220-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Classical simulation of open quantum systems requires compressing mixed-state representations. Locally purified density operators (LPDOs) keep these representations positive by introducing auxiliary degrees of freedom, but require compression methods adapted to this structure. We introduce gauged optimization of locally purified density operators (GOLDEN), which compresses LPDOs by jointly optimizing the purification and its auxiliary gauge. We apply GOLDEN to noisy quantum circuits and dissipative cooling, where it outperforms existing LPDO compression methods and direct matrix-product-operator evolution. These gains are achieved at small auxiliary dimensions while preserving positivity throughout. This method enables us to explicitly simulate the system--bath dynamics of Gibbs state preparation in a nonintegrable chain, providing classical benchmarks for experimental implementations of quantum state preparation.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.01456v1" target="_blank" class="hover:text-blue-600">From symmetry-preserving spin fluctuations to altermagnetism-breaking magnetic order</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.01456v1&paper_details=Like%20paper%3A%20From%20symmetry-preserving%20spin%20fluctuations%20to%20altermagnetism-breaking%20magnetic%20order" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-01456v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Evgeny A. Stepanov
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Evgeny%20A.%20Stepanov"
+                                           target="_blank" title="Follow Evgeny A. Stepanov" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.01456v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-01456-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.01456v1" data-title="From symmetry-preserving spin fluctuations to altermagnetism-breaking magnetic order"
+                                        data-authors="Evgeny A. Stepanov" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-01456-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Altermagnetism is a collinear magnetic state characterized by momentum-dependent spin splitting in the electronic spectral function, protected by a specific spin-group symmetry. Since Coulomb interactions preserve this symmetry, electronic correlations are generally expected to renormalize altermagnetic states rather than destroy them. Here, we demonstrate that nonlocal correlations can nevertheless destabilize altermagnetic order. In the minimal two-orbital Hubbard model proposed to realize interaction-driven altermagnetism, we find strong incommensurate magnetic fluctuations with orbital-dependent wave vectors along orthogonal crystallographic directions. These fluctuations strongly reshape the spectral function while preserving altermagnetic symmetry in the paramagnetic phase. Upon cooling, the fluctuations drive a spin-density-wave instability, accompanied by a reversal of the local interorbital spin correlations from weakly antiferromagnetic to strongly ferromagnetic. The resulting parallel spin alignment between the orbitals is incompatible with the interorbital spin compensation underlying altermagnetism. Remarkably, this mechanism is realized even in the absence of Hund's exchange, which conventionally favors parallel spins between orbitals, demonstrating that nonlocal correlations alone can favor competing magnetic order destabilizing altermagnetism.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.01758v1" target="_blank" class="hover:text-blue-600">Spectral Quantized Tensorization: One Compressed Log-Spectrum for All Powers of Covariance and Precision Operators</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.01758v1&paper_details=Like%20paper%3A%20Spectral%20Quantized%20Tensorization%3A%20One%20Compressed%20Log-Spectrum%20for%20All%20Powers%20of%20Covariance%20and%20Precision%20Operators" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-01758v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Hiroki Hasegawa
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Hiroki%20Hasegawa"
+                                           target="_blank" title="Follow Hiroki Hasegawa" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.01758v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-01758-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.01758v1" data-title="Spectral Quantized Tensorization: One Compressed Log-Spectrum for All Powers of Covariance and Precision Operators"
+                                        data-authors="Hiroki Hasegawa" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-01758-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>High-dimensional EEG, sensor-array and spatio-temporal signal processing applies several matrix functions of one structured covariance or precision operator $A$, such as whitening, sampling and Wiener filters. Tensor-train (TT) formats compress $A$, but a low TT rank does not carry over to its powers $A^β$. The usual TT approximation of each power $A^β$ itself needs a representation per exponent, tolerance and criterion. We therefore propose Spectral Quantized Tensorization (Spectral QT), which keeps a structured eigenbasis $V$ as it is and holds only the log-eigenvalues (log-spectrum) $\logλ$ as one quantized TT (QTT) $g$. All real powers $A^β\approx V\mathrm{diag}(e^{βg})V^{-1}$ share the QTT ranks of $g$ and one error guarantee. Spectral QT thus changes the unit of representation from one operator to the matrix-function family at $O(dR^2)$ numbers ($N=2^d$, QTT rank $R$). One log-spectral error $γ=\|\logλ-g\|_\infty$ bounds the relative per-signal error of every power by $κ_2(V)(e^{|β|γ}-1)$. For orthogonal $V$, the representation is positive definite, and $γ$ also bounds whitening, likelihood, sampling and Wiener errors. A certified TT-SVD computes $g$. On grids, one QTT served up to 100 powers within this bound at constant storage. On 64-channel EEG, it stored 2.6-9 times fewer parameters than dense spectra in the same eigenbasis and, decompressed, was as fast. Per-operator TT matrices were 70 times slower and $2.2\times10^3$ times larger, 250 times from dense Kronecker factors. On a $2^{22}$-point sea-surface-temperature field, one QTT served likelihood, Wiener filtering, kriging and sampling with the lowest kriging error of all models and 534 times fewer numbers than the raw estimate.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.02362v1" target="_blank" class="hover:text-blue-600">Fate of the Green's function zeros in Mott antiferromagnets</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.02362v1&paper_details=Like%20paper%3A%20Fate%20of%20the%20Green%27s%20function%20zeros%20in%20Mott%20antiferromagnets" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-02362v1">
+                                
+                                
+                                
+                                    <span class="author-list-collapsed">
+                                        Francesco Valerio Servilio, Carl Lehmann, Lorenzo Del Re,
+                                        <button onclick="toggleAuthors('authors-2612-02362v1')" class="text-blue-600 hover:underline text-xs mx-1">... (view all 6) ...</button>
+                                        Alessandro Toschi, Giorgio Sangiovanni
+                                    </span>
+                                    <span class="author-list-expanded hidden">
+                                        <span class="inline-block mr-2">
+                                            Francesco Valerio Servilio
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Francesco%20Valerio%20Servilio"
+                                               target="_blank" title="Follow Francesco Valerio Servilio" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Carl Lehmann
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Carl%20Lehmann"
+                                               target="_blank" title="Follow Carl Lehmann" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Lorenzo Del Re
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Lorenzo%20Del%20Re"
+                                               target="_blank" title="Follow Lorenzo Del Re" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Lorenzo Crippa
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Lorenzo%20Crippa"
+                                               target="_blank" title="Follow Lorenzo Crippa" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Alessandro Toschi
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Alessandro%20Toschi"
+                                               target="_blank" title="Follow Alessandro Toschi" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Giorgio Sangiovanni
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Giorgio%20Sangiovanni"
+                                               target="_blank" title="Follow Giorgio Sangiovanni" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><button onclick="toggleAuthors('authors-2612-02362v1')" class="text-blue-600 hover:underline text-xs ml-1">(show less)</button>
+                                    </span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.02362v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-02362-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.02362v1" data-title="Fate of the Green&#39;s function zeros in Mott antiferromagnets"
+                                        data-authors="Francesco Valerio Servilio and Carl Lehmann and Lorenzo Del Re and Lorenzo Crippa and Alessandro Toschi and Giorgio Sangiovanni" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-02362-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Mott insulators are phases of matter in which the spectral gap is not a consequence of the Pauli principle but of the strong electrostatic repulsion. In the paramagnetic phase, the Mott gap is intrinsically linked to in-gap Green's function zeros, whose role has been recently studied in connection to the violation of the Luttinger theorem and to topology in interacting systems. Yet, it is less clear whether these features play a role in the thermodynamically stable phases at low temperatures, often characterized by long-range orders. Here, we answer this question by studying the antiferromagnetic phase of a Hubbard model with high coordination number and large interaction, unveiling the existence of an emerging energy scale below the Néel temperature, down to which isolated in-gap zeros persist in the long-range ordered phase.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.02414v1" target="_blank" class="hover:text-blue-600">Optopiezo-anomalous Hall effect: Diagnosing altermagnets</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.02414v1&paper_details=Like%20paper%3A%20Optopiezo-anomalous%20Hall%20effect%3A%20Diagnosing%20altermagnets" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-02414v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Mohsen Yarmohammadi
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Mohsen%20Yarmohammadi"
+                                           target="_blank" title="Follow Mohsen Yarmohammadi" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        James K. Freericks
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+James%20K.%20Freericks"
+                                           target="_blank" title="Follow James K. Freericks" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Jairo Sinova
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Jairo%20Sinova"
+                                           target="_blank" title="Follow Jairo Sinova" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.02414v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-02414-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.02414v1" data-title="Optopiezo-anomalous Hall effect: Diagnosing altermagnets"
+                                        data-authors="Mohsen Yarmohammadi and James K. Freericks and Jairo Sinova" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-02414-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Beyond ARPES, distinguishing a two-dimensional $d$-wave altermagnet from a collinear antiferromagnet remains a challenge: both have zero net magnetization, and with an out-of-plane Néel vector neither shows an anomalous Hall effect, so transport alone cannot separate them. We propose here a new optically switched, piezo-electrically read-out fingerprint of altermagnetism, termed optopiezo-anomalous Hall effect (OPAHE). We show that in a Rashba film pumped by phase-locked light at frequencies $ω$ and $2ω$, a shear strain changes the Hall voltage of a current-carrying sample. In a continuum model, at leading order in $1/ω$, the two-frequency light switches on the OPAHE in the $d$-wave altermagnet and leaves it zero in the antiferromagnet; in planar $g$- and $i$-wave altermagnets a single beam suffices. In an exact lattice model of the $d$-wave altermagnet, a single linearly polarized beam tilted from the crystal axes is enough, and the antiferromagnetic response vanishes exactly; under two frequencies the antiferromagnetic response is finite but smaller than the altermagnetic one by about the ratio of photon energy to bandwidth. Unlike the nonlinear Hall signal of a Berry-curvature dipole, the OPAHE is linear in the current and locked to the strain and to the optical pumping.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.02441v1" target="_blank" class="hover:text-blue-600">Inverse magnetocaloric effect in spin-1 Heisenberg antiferromagnetic chains for high magnetic field and ultra-low temperature refrigeration</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.02441v1&paper_details=Like%20paper%3A%20Inverse%20magnetocaloric%20effect%20in%20spin-1%20Heisenberg%20antiferromagnetic%20chains%20for%20high%20magnetic%20field%20and%20ultra-low%20temperature%20refrigeration" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-02441v1">
+                                
+                                
+                                
+                                    <span class="author-list-collapsed">
+                                        Anguie Gonzalez Duque, Alexander M. Donald, Sangyun Lee,
+                                        <button onclick="toggleAuthors('authors-2612-02441v1')" class="text-blue-600 hover:underline text-xs mx-1">... (view all 6) ...</button>
+                                        Rasul Gazizulin, Chunjing Jia
+                                    </span>
+                                    <span class="author-list-expanded hidden">
+                                        <span class="inline-block mr-2">
+                                            Anguie Gonzalez Duque
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Anguie%20Gonzalez%20Duque"
+                                               target="_blank" title="Follow Anguie Gonzalez Duque" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Alexander M. Donald
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Alexander%20M.%20Donald"
+                                               target="_blank" title="Follow Alexander M. Donald" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Sangyun Lee
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Sangyun%20Lee"
+                                               target="_blank" title="Follow Sangyun Lee" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Shuyi Li
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Shuyi%20Li"
+                                               target="_blank" title="Follow Shuyi Li" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Rasul Gazizulin
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Rasul%20Gazizulin"
+                                               target="_blank" title="Follow Rasul Gazizulin" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Chunjing Jia
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Chunjing%20Jia"
+                                               target="_blank" title="Follow Chunjing Jia" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><button onclick="toggleAuthors('authors-2612-02441v1')" class="text-blue-600 hover:underline text-xs ml-1">(show less)</button>
+                                    </span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.02441v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-02441-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.02441v1" data-title="Inverse magnetocaloric effect in spin-1 Heisenberg antiferromagnetic chains for high magnetic field and ultra-low temperature refrigeration"
+                                        data-authors="Anguie Gonzalez Duque and Alexander M. Donald and Sangyun Lee and Shuyi Li and Rasul Gazizulin and Chunjing Jia" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-02441-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Correlated quantum magnets with field induced quantum phase transitions are attracting renewed interest as ultra-low temperature magnetic refrigerants. Here we present a numerical study of the inverse magnetocaloric effect in the spin-1 Heisenberg antiferromagnetic chains (HAFCs) with easy-plane single ion anisotropy D, covering a wide temperature range from 2 K down to the sub-millikelvin regime. Using two complementary criteria, the isothermal entropy change and the adiabatic cooling factor, we map the magnetocaloric performance across the anisotropy ratio D/J and find that both improve markedly with stronger easy-plane anisotropy, while dropping to their weakest at the field-free transition between the Haldane and large-D phases. We evaluate both criteria over the coupling strength compatible with the existence of the inverse effect, and with those reported for realistic spin-1 chain compounds. This identifies the exchange couplings, anisotropies and critical fields over which such a refrigerant can be realized, providing quantitative guidance for the design of new quantum-critical magnetic refrigerants with enhanced performance compared to traditional linear-B/T coolants. Specifically, ultra-low temperatures below 10 mK are achieved in finite magnetic fields, significantly extending the available parameter space for quantum experiments.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.02449v1" target="_blank" class="hover:text-blue-600">Towards a quantum ruby lattice antiferromagnet</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.02449v1&paper_details=Like%20paper%3A%20Towards%20a%20quantum%20ruby%20lattice%20antiferromagnet" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-02449v1">
+                                
+                                
+                                
+                                    <span class="author-list-collapsed">
+                                        Pratyay Ghosh, Daniel Guterding, Akira Matsuo,
+                                        <button onclick="toggleAuthors('authors-2612-02449v1')" class="text-blue-600 hover:underline text-xs mx-1">... (view all 8) ...</button>
+                                        Harald O. Jeschke, Hiroaki Ueda
+                                    </span>
+                                    <span class="author-list-expanded hidden">
+                                        <span class="inline-block mr-2">
+                                            Pratyay Ghosh
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Pratyay%20Ghosh"
+                                               target="_blank" title="Follow Pratyay Ghosh" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Daniel Guterding
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Daniel%20Guterding"
+                                               target="_blank" title="Follow Daniel Guterding" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Akira Matsuo
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Akira%20Matsuo"
+                                               target="_blank" title="Follow Akira Matsuo" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Koichi Kindo
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Koichi%20Kindo"
+                                               target="_blank" title="Follow Koichi Kindo" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Taketo Nakatani
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Taketo%20Nakatani"
+                                               target="_blank" title="Follow Taketo Nakatani" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Chishiro Michioka
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Chishiro%20Michioka"
+                                               target="_blank" title="Follow Chishiro Michioka" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Harald O. Jeschke
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Harald%20O.%20Jeschke"
+                                               target="_blank" title="Follow Harald O. Jeschke" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><span class="inline-block mr-2">
+                                            Hiroaki Ueda
+                                            <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Hiroaki%20Ueda"
+                                               target="_blank" title="Follow Hiroaki Ueda" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                                <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                            </a></span><button onclick="toggleAuthors('authors-2612-02449v1')" class="text-blue-600 hover:underline text-xs ml-1">(show less)</button>
+                                    </span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.02449v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                <span class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">dmrg_preprints</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-02449-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.02449v1" data-title="Towards a quantum ruby lattice antiferromagnet"
+                                        data-authors="Pratyay Ghosh and Daniel Guterding and Akira Matsuo and Koichi Kindo and Taketo Nakatani and Chishiro Michioka and Harald O. Jeschke and Hiroaki Ueda" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-02449-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>The ruby lattice, an Archimedean tiling of triangles, squares, and hexagons, is predicted to host exotic phases such as quantum spin liquids, valence-bond crystals, and magnetization plateaus. Its topologically ordered phases have also made it prominent in the context of quantum computing. While some of us recently identified two chromium and iron fluorides as classical antiferromagnets on the ruby lattice, a quantum analogue has so far been missing. Here, we synthesize CsBaTi$_3$F$_{12}$, in which Ti$^{3+}$ ions with $S=1/2$ form a nearly perfect ruby lattice. Thermodynamic and high-field magnetization measurements show no signature of magnetic order down to 2 K. Using density functional theory based energy mapping, we find all nearest-neighbour couplings of the Heisenberg Hamiltonian to be antiferromagnetic. However, the distortions of the ruby lattice result in a Hamiltonian characterized by unusual spin chains of alternating squares and triangles. Using a combination of tensor network techniques we show that CsBaTi$_3$F$_{12}$ has a gapped ground state and features a sequence of quantum plateaus at 1/3 and 2/3 of the saturation magnetization.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-01">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.02550v1" target="_blank" class="hover:text-blue-600">Statistical model distillation for discovery of inelastic constitutive models with quantified uncertainty</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.02550v1&paper_details=Like%20paper%3A%20Statistical%20model%20distillation%20for%20discovery%20of%20inelastic%20constitutive%20models%20with%20quantified%20uncertainty" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-02550v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Atharva Potnis
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Atharva%20Potnis"
+                                           target="_blank" title="Follow Atharva Potnis" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Jorge-Humberto Urrea-Quintero
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Jorge-Humberto%20Urrea-Quintero"
+                                           target="_blank" title="Follow Jorge-Humberto Urrea-Quintero" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        David Anton
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+David%20Anton"
+                                           target="_blank" title="Follow David Anton" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Henning Wessels
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Henning%20Wessels"
+                                           target="_blank" title="Follow Henning Wessels" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.02550v1</span>
+                                <span>Published: 2026-12-01</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-02550-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.02550v1" data-title="Statistical model distillation for discovery of inelastic constitutive models with quantified uncertainty"
+                                        data-authors="Atharva Potnis and Jorge-Humberto Urrea-Quintero and David Anton and Henning Wessels" data-date="2026-12-01">Export to BibTeX</button>
+                                <div id="abstract-2612-02550-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>We present a probabilistic framework based on statistical model distillation to discover inelastic constitutive material models with quantified uncertainties. Noisy and finite stress-strain observations are subject to non-negligible uncertainty. As a consequence, relying on a deterministic point estimate of the material parameters can lead to overconfident constitutive model identification and predictions. The proposed framework infers a joint probability density over the parameters of a generalized standard material model by matching its history-dependent stress response density to a Gaussian process conditioned on noisy stress-strain observations. Neural network based normalizing flows represent expressive material parameter densities, which are determined by minimizing the Wasserstein-1 distance between the target and the response density induced by the constitutive model. This transfers the uncertainty from the stress-strain response level to the constitutive parameters without requiring an explicit prior density on material parameters. We subsequently sparsify the initially distilled model based on parameter sensitivities to remove unsupported mechanisms and discover the structure of the constitutive model supported by the data. We assess the framework on five incompressible benchmark models representing elastic, viscoelastic, viscoelastic-elastoplastic, elastic-viscoplastic, and viscoelastic-viscoplastic responses and analyze the results statistically.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-02">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.03405v1" target="_blank" class="hover:text-blue-600">First-Principles Strong-Field Large-Amplitude Real-Time Electron Dynamics</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.03405v1&paper_details=Like%20paper%3A%20First-Principles%20Strong-Field%20Large-Amplitude%20Real-Time%20Electron%20Dynamics" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-03405v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Shuo-Yi Hu
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Shuo-Yi%20Hu"
+                                           target="_blank" title="Follow Shuo-Yi Hu" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Bing Gu
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Bing%20Gu"
+                                           target="_blank" title="Follow Bing Gu" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.03405v1</span>
+                                <span>Published: 2026-12-02</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-03405-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.03405v1" data-title="First-Principles Strong-Field Large-Amplitude Real-Time Electron Dynamics"
+                                        data-authors="Shuo-Yi Hu and Bing Gu" data-date="2026-12-02">Export to BibTeX</button>
+                                <div id="abstract-2612-03405-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Modeling large-amplitude electronic motion in molecules under strong laser fields is crucial for understanding strong-field chemical processes. Such fields can drive correlated electrons beyond atom-centered Gaussian orbitals, whereas real-space grids extend beyond molecules but struggle with Coulomb singularities. We develop an orbital-optimized Gaussian-discrete variable representation (GDVR) for ab initio time-dependent density matrix renormalization group (TDDMRG). Transverse orbital optimization retains only one optimized orbital per longitudinal slice, preserving density-density interactions and a compact matrix-product-operator Hamiltonian. Longitudinal orbital contraction further reduces the static active space. Applying GDVR to hydrogen chains, ground-state H$_{20}$ computations varying interatomic distance find three distinct electronic states: Peierls, antiferromagnetic, and edge-localized states. Real-time H$_{10}$ calculations under a strong laser pulse reveal qualitative differences: Peierls charge remains localized, the antiferromagnetic state exhibits the largest dipole response, and edge-localized charge travels toward the absorbing region. GDVR provides a compact basis enabling strongly correlated large-amplitude electronic dynamics, especially for quasi-one-dimensional systems.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-02">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.03802v1" target="_blank" class="hover:text-blue-600">QSCI-Seeded DMRG: Initializing Density Matrix Renormalization Group Calculations with Quantum-Selected Configuration Interaction Wave Functions</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.03802v1&paper_details=Like%20paper%3A%20QSCI-Seeded%20DMRG%3A%20Initializing%20Density%20Matrix%20Renormalization%20Group%20Calculations%20with%20Quantum-Selected%20Configuration%20Interaction%20Wave%20Functions" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-03802v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Yuya O. Nakagawa
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Yuya%20O.%20Nakagawa"
+                                           target="_blank" title="Follow Yuya O. Nakagawa" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Soichiro Nishio
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Soichiro%20Nishio"
+                                           target="_blank" title="Follow Soichiro Nishio" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Wataru Mizukami
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Wataru%20Mizukami"
+                                           target="_blank" title="Follow Wataru Mizukami" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.03802v1</span>
+                                <span>Published: 2026-12-02</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-03802-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.03802v1" data-title="QSCI-Seeded DMRG: Initializing Density Matrix Renormalization Group Calculations with Quantum-Selected Configuration Interaction Wave Functions"
+                                        data-authors="Yuya O. Nakagawa and Soichiro Nishio and Wataru Mizukami" data-date="2026-12-02">Export to BibTeX</button>
+                                <div id="abstract-2612-03802-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>Quantum-selected configuration interaction (QSCI) is a promising method for applying noisy intermediate-scale quantum and early fault-tolerant quantum computing devices to quantum chemistry, but its accuracy on near-term hardware is often limited by noise, finite sampling, and the lack of clear guidelines for choosing effective input states. In this study, we propose QSCI-seeded DMRG, which uses a superposition of a random matrix product state and the QSCI wave function as the initial state of the density matrix renormalization group (DMRG), a powerful classical method for quantum chemistry. We evaluate the proposed method for polycyclic aromatic hydrocarbons and transition-metal complexes with 20 to 34 spatial orbitals, using classical selected configuration interaction wave functions and QSCI wave functions with classically simulated sampling. We show that the proposed method can improve convergence by avoiding spin contamination, which can occur with random initial states, and can also achieve slightly lower variational energies than with an initial state based only on orbital occupation numbers. We also demonstrate a workflow that applies $N$-electron valence state second-order perturbation theory to QSCI-seeded DMRG. Our results suggest a promising quantum-classical hybrid strategy that combines near-term quantum devices with established classical methods such as DMRG and subsequent perturbation theory.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-02">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.03874v1" target="_blank" class="hover:text-blue-600">Diagrammatic quasi-Monte Carlo study of a one-dimensional strongly interacting Fermi gas at finite temperatures</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.03874v1&paper_details=Like%20paper%3A%20Diagrammatic%20quasi-Monte%20Carlo%20study%20of%20a%20one-dimensional%20strongly%20interacting%20Fermi%20gas%20at%20finite%20temperatures" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-03874v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Hiroyuki Tajima
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Hiroyuki%20Tajima"
+                                           target="_blank" title="Follow Hiroyuki Tajima" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.03874v1</span>
+                                <span>Published: 2026-12-02</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-03874-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.03874v1" data-title="Diagrammatic quasi-Monte Carlo study of a one-dimensional strongly interacting Fermi gas at finite temperatures"
+                                        data-authors="Hiroyuki Tajima" data-date="2026-12-02">Export to BibTeX</button>
+                                <div id="abstract-2612-03874-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>We theoretically study the finite-temperature equation of state of a one-dimensional attractive Fermi gas using a randomized diagrammatic quasi-Monte Carlo method. We evaluate self-energy corrections through fourth order in the non-bold particle-particle ladder diagrams around a Hartree mean field and compare the resulting densities with lattice quantum Monte Carlo calculations and a self-consistent $T$-matrix approximation. For weak attractive interactions, the higher-order corrections give a numerically stable evaluation of the density equation of state, showing good agreement with the lattice quantum Monte Carlo result. On the other hand, for stronger attractive interactions, the order dependence becomes pronounced even where the non-bold particle-particle ladder resummation remains finite in the infrared limit. Moreover, it is found that the applicable range of the non-bold particle-particle scheme is larger than that of the bold one. Also, the lowest-order non-bold scheme, corresponding to the non-self-consistent $T$-matrix approximation, shows better agreement with the lattice quantum Monte Carlo result. Our work would be useful for developing more reliable and suitable diagrammatic schemes in strongly interacting fermionic systems.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-02">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.03996v1" target="_blank" class="hover:text-blue-600">Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.03996v1&paper_details=Like%20paper%3A%20Differentiable%20Variational%20Projector%20Quantum%20Monte%20Carlo%3A%20Accurate%20Simulation%20of%20the%20Hubbard%20Model" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-03996v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Shao-Hang Shi
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Shao-Hang%20Shi"
+                                           target="_blank" title="Follow Shao-Hang Shi" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Cong Zhang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Cong%20Zhang"
+                                           target="_blank" title="Follow Cong Zhang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Xiaodong Wang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Xiaodong%20Wang"
+                                           target="_blank" title="Follow Xiaodong Wang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Shi-Xin Zhang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Shi-Xin%20Zhang"
+                                           target="_blank" title="Follow Shi-Xin Zhang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Zi-Xiang Li
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Zi-Xiang%20Li"
+                                           target="_blank" title="Follow Zi-Xiang Li" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.03996v1</span>
+                                <span>Published: 2026-12-02</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-03996-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.03996v1" data-title="Differentiable Variational Projector Quantum Monte Carlo: Accurate Simulation of the Hubbard Model"
+                                        data-authors="Shao-Hang Shi and Cong Zhang and Xiaodong Wang and Shi-Xin Zhang and Zi-Xiang Li" data-date="2026-12-02">Export to BibTeX</button>
+                                <div id="abstract-2612-03996-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>We introduce variational projector quantum Monte Carlo (VPQMC), a differentiable framework that combines Gutzwiller-projected trial wave functions with finite imaginary-time evolution. Rather than pre-optimizing a static variational state, VPQMC directly minimizes the imaginary-time-projected energy via automatic differentiation. This strategy accelerates imaginary-time relaxation, avoids local-minimum trapping, and achieves the convergence to the ground state at short projection times, thereby keeping the fermion sign problem tractable. Applied to the 1/8-doped two-dimensional Hubbard model, VPQMC confirms robust filled stripes at $t'=0$ on lattices up to $16\times16$, attaining energies competitive with or lower than state-of-the-art benchmarks. At $t'/t=-0.2$, our large-scale simulations reveal a dominant 2/3-filled stripe order across wide lattices up to the $32\times32$ square geometry under periodic boundary conditions, yielding state-of-the-art ground-state energies. Together, these results shed crucial light on competing stripe orders in doped Hubbard model and establish VPQMC as a versatile, high-precision paradigm for strongly correlated systems.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                        <article class="paper-article bg-white p-6 rounded-xl shadow-sm border border-gray-200 relative overflow-hidden"
+                                 data-categories=""
+                                 data-keywords=""
+                                 data-score="0"
+                                 data-date="2026-12-02">
+                            <div class="flex justify-between items-start gap-4">
+                                 <h3 class="text-xl font-semibold text-gray-900 mb-2 flex-1">
+                                    <a href="https://arxiv.org/abs/2612.04099v1" target="_blank" class="hover:text-blue-600">Exposing Open-Boundary Spectra and Complex Momenta from Bulk Measurements</a>
+                                </h3>
+                                <div class="flex-shrink-0">
+                                    
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Like%3A+2612.04099v1&paper_details=Like%20paper%3A%20Exposing%20Open-Boundary%20Spectra%20and%20Complex%20Momenta%20from%20Bulk%20Measurements" target="_blank" class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold hover:bg-green-200 transition-colors">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" /></svg>
+                                            Like
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-600 mb-4" id="authors-2612-04099v1">
+                                
+                                
+                                
+                                    <span class="inline-block mr-2">
+                                        Ao Yang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Ao%20Yang"
+                                           target="_blank" title="Follow Ao Yang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span><span class="inline-block mr-2">
+                                        Chen Fang
+                                        <a href="https://github.com/yilu/arxiv-curator/issues/new?template=feedback.yml&title=Follow+Author%3A+Chen%20Fang"
+                                           target="_blank" title="Follow Chen Fang" class="inline-block align-middle text-blue-400 hover:text-blue-600">
+                                            <svg class="w-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zM2 12c0-1.1.9-2 2-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM17 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                                        </a></span>
+                                
+                            </div>
+                            <div class="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <span class="font-mono">arXiv:2612.04099v1</span>
+                                <span>Published: 2026-12-02</span>
+                                <span class="font-semibold text-blue-700">LLM Score: 0.000</span>
+                                
+                                
+                                <div class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="mt-4">
+                                <button onclick="toggleAbstract('abstract-2612-04099-1')" class="text-xs text-blue-600 font-semibold hover:underline">Show Abstract</button>
+                                <button class="export-bibtex-btn text-xs text-purple-600 font-semibold hover:underline ml-4"
+                                        data-id="2612.04099v1" data-title="Exposing Open-Boundary Spectra and Complex Momenta from Bulk Measurements"
+                                        data-authors="Ao Yang and Chen Fang" data-date="2026-12-02">Export to BibTeX</button>
+                                <div id="abstract-2612-04099-1" class="hidden mt-3 text-sm text-gray-700 prose prose-sm max-w-none border-t border-gray-200 pt-3"><p>In non-Hermitian systems, opening a boundary can reshape the bulk spectrum and introduce complex momenta, yet leaves deep-bulk dynamics unchanged. Here we show that probing a periodic bulk with a weak static potential exposes both the open-boundary spectrum and complex momenta in the first-order variation of the retarded Green's function. The potential scatters outgoing waves into returning ones of equal energy and spatial decay rate; temporal evolution and spatial profiles of the variation then determine this energy and the corresponding momenta. An exact selection rule shows that this outgoing-returning pairing generally differs from open-boundary pairing, yet the two coincide along the upper envelope of the open-boundary spectrum. With multiple scatterings, higher-order variations extend this mechanism to higher dimensions. Because the readout acts directly on retarded Green's functions, it extends to interacting systems with finite-lifetime quasiparticles.</p></div>
+                            </div>
+                            <div class="mt-4 border-t border-gray-200 pt-4 space-y-3">
+                                
+                                
+                            </div>
+                            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                                    <h4 class="text-xs font-semibold text-blue-800 mb-2">LLM Reasoning</h4>
+                                    <p class="text-sm text-blue-900 italic">"Could not be analyzed by LLM."</p>
+                                </div>
+                                
+                                
+                            </div>
+                        </article>
+                        
+                    </div>
+
+                    <!-- Pagination Container -->
+                    <div id="pagination-container" class="mt-8 flex justify-center items-center space-x-1">
+                        <!-- Pagination buttons will be dynamically inserted here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleAbstract(id) {
+            const element = document.getElementById(id);
+            const button = event.target;
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                button.textContent = 'Hide Abstract';
+            } else {
+                element.classList.add('hidden');
+                button.textContent = 'Show Abstract';
+            }
+        }
+
+        function toggleAuthors(id) {
+            const container = document.getElementById(id);
+            const collapsed = container.querySelector('.author-list-collapsed');
+            const expanded = container.querySelector('.author-list-expanded');
+
+            collapsed.classList.toggle('hidden');
+            expanded.classList.toggle('hidden');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Manual LaTeX Rendering
+            function renderLatexInElement(element) {
+                const treeWalker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+                    acceptNode: function(node) {
+                        return node.parentElement.tagName !== 'SCRIPT' && node.parentElement.tagName !== 'STYLE' ?
+                               NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                    }
+                });
+                const nodes = [];
+                while (treeWalker.nextNode()) { nodes.push(treeWalker.currentNode); }
+                nodes.forEach((node) => {
+                    const text = node.nodeValue;
+                    const regex = /\$(.+?)\$/g;
+                    if (text.match(regex)) {
+                        const span = document.createElement('span');
+                        let lastIndex = 0;
+                        let match;
+                        while ((match = regex.exec(text)) !== null) {
+                            span.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                            const mathSpan = document.createElement('span');
+                            try {
+                                katex.render(match[1], mathSpan, { throwOnError: false, displayMode: false });
+                                span.appendChild(mathSpan);
+                            } catch (e) {
+                                console.error('KaTeX error:', e);
+                                span.appendChild(document.createTextNode(match[0]));
+                            }
+                            lastIndex = regex.lastIndex;
+                        }
+                        span.appendChild(document.createTextNode(text.slice(lastIndex)));
+                        node.parentNode.replaceChild(span, node);
+                    }
+                });
+            }
+            renderLatexInElement(document.body);
+
+            // Store all paper articles in memory
+            const paperArticleElements = Array.from(document.querySelectorAll('.paper-article'));
+            const papersListContainer = document.getElementById('papers-list');
+
+            // --- State Variables ---
+            let activeFilters = { category: new Set(), keyword: new Set() };
+            let searchTerm = '';
+            let currentSortBy = 'score';
+            let currentPage = 1;
+            let itemsPerPage = 10;
+
+            // --- Main Display Function ---
+            function updateDisplay() {
+                // 1. Filter
+                let visibleArticles = paperArticleElements.filter(article => {
+                    const articleCategories = article.dataset.categories.split(',');
+                    const articleKeywords = article.dataset.keywords.split(',');
+                    const articleText = article.textContent.toLowerCase();
+                    const categoryMatch = activeFilters.category.size === 0 || Array.from(activeFilters.category).every(f => articleCategories.includes(f));
+                    const keywordMatch = activeFilters.keyword.size === 0 || Array.from(activeFilters.keyword).every(f => articleKeywords.includes(f));
+                    const searchMatch = searchTerm === '' || articleText.includes(searchTerm);
+                    return categoryMatch && keywordMatch && searchMatch;
+                });
+
+                // 2. Sort
+                visibleArticles.sort((a, b) => {
+                    if (currentSortBy === 'score') {
+                        return parseFloat(b.dataset.score) - parseFloat(a.dataset.score);
+                    } else if (currentSortBy === 'date') {
+                        return new Date(b.dataset.date) - new Date(a.dataset.date);
+                    }
+                    return 0;
+                });
+
+                // 3. Paginate
+                const totalPages = Math.ceil(visibleArticles.length / itemsPerPage);
+                if (currentPage > totalPages) {
+                    currentPage = totalPages || 1;
+                }
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const paginatedArticles = visibleArticles.slice(startIndex, endIndex);
+
+                // 4. Render
+                papersListContainer.innerHTML = '';
+                if (paginatedArticles.length === 0 && paperArticleElements.length > 0) {
+                    papersListContainer.innerHTML = '<div class="text-center py-10 bg-white rounded-lg shadow-sm"><p class="text-gray-600">No matching papers found.</p></div>';
+                } else {
+                    paginatedArticles.forEach(article => papersListContainer.appendChild(article));
+                }
+                renderPagination(totalPages);
+            }
+
+            // --- Pagination Rendering ---
+            function renderPagination(totalPages) {
+                const paginationContainer = document.getElementById('pagination-container');
+                paginationContainer.innerHTML = '';
+                if (totalPages <= 1) return;
+
+                function changePage(newPage) {
+                    currentPage = newPage;
+                    updateDisplay();
+                    const papersList = document.getElementById('papers-list');
+                    if(papersList) {
+                        papersList.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+
+                // Previous Button
+                const prevBtn = document.createElement('button');
+                prevBtn.innerHTML = '&laquo;';
+                prevBtn.className = 'pagination-btn px-3 py-1 border rounded-md bg-white hover:bg-gray-100 disabled:opacity-50';
+                prevBtn.disabled = currentPage === 1;
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        changePage(currentPage - 1);
+                    }
+                });
+                paginationContainer.appendChild(prevBtn);
+
+                // Page Number Buttons
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.textContent = i;
+                    pageBtn.className = 'pagination-btn px-3 py-1 border rounded-md bg-white hover:bg-gray-100';
+                    if (i === currentPage) {
+                        pageBtn.classList.add('active');
+                    }
+                    pageBtn.addEventListener('click', () => {
+                        changePage(i);
+                    });
+                    paginationContainer.appendChild(pageBtn);
+                }
+
+                // Next Button
+                const nextBtn = document.createElement('button');
+                nextBtn.innerHTML = '&raquo;';
+                nextBtn.className = 'pagination-btn px-3 py-1 border rounded-md bg-white hover:bg-gray-100 disabled:opacity-50';
+                nextBtn.disabled = currentPage === totalPages;
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        changePage(currentPage + 1);
+                    }
+                });
+                paginationContainer.appendChild(nextBtn);
+            }
+
+            // --- Event Listeners ---
+            document.getElementById('items-per-page').addEventListener('change', (e) => {
+                itemsPerPage = parseInt(e.target.value, 10);
+                currentPage = 1;
+                updateDisplay();
+            });
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchTerm = e.target.value.toLowerCase();
+                currentPage = 1;
+                updateDisplay();
+            });
+
+            document.getElementById('sort-container').addEventListener('click', (e) => {
+                const target = e.target.closest('.sort-btn');
+                if (!target) return;
+                document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+                target.classList.add('active');
+                currentSortBy = target.dataset.sortBy;
+                currentPage = 1;
+                updateDisplay();
+            });
+
+            document.getElementById('filter-container').addEventListener('click', (e) => {
+                const target = e.target.closest('.filter-btn');
+                if (!target) return;
+                const filterType = target.dataset.filterType;
+                const filterValue = target.dataset.filterValue;
+                target.classList.toggle('active');
+                if (activeFilters[filterType].has(filterValue)) {
+                    activeFilters[filterType].delete(filterValue);
+                } else {
+                    activeFilters[filterType].add(filterValue);
+                }
+                currentPage = 1;
+                updateDisplay();
+            });
+
+            document.getElementById('clear-filters').addEventListener('click', () => {
+                document.querySelectorAll('.control-btn.active').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.sort-btn[data-sort-by="score"]').classList.add('active');
+                activeFilters.category.clear(); activeFilters.keyword.clear();
+                searchInput.value = ''; searchTerm = ''; currentSortBy = 'score';
+                currentPage = 1;
+                document.getElementById('items-per-page').value = 10;
+                itemsPerPage = 10;
+                updateDisplay();
+            });
+
+            // --- Initial Load ---
+            updateDisplay();
+
+            // --- Other Logic (Sidebar, BibTeX, etc.) ---
+            const sidebar = document.getElementById('sidebar');
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            const desktopHamburgerBtn = document.getElementById('desktop-hamburger-btn');
+            function showSidebar() { sidebar.classList.remove('-translate-x-full'); sidebarOverlay.classList.remove('hidden'); }
+            function hideSidebar() { sidebar.classList.add('-translate-x-full'); sidebarOverlay.classList.add('hidden'); }
+            hamburgerBtn.addEventListener('click', showSidebar);
+            if (desktopHamburgerBtn) {
+                desktopHamburgerBtn.addEventListener('click', showSidebar);
+            }
+            closeSidebarBtn.addEventListener('click', hideSidebar);
+            sidebarOverlay.addEventListener('click', hideSidebar);
+
+            function downloadFile(filename, content) {
+                const element = document.createElement('a');
+                element.setAttribute('href', 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(content));
+                element.setAttribute('download', filename);
+                element.style.display = 'none';
+                document.body.appendChild(element);
+                element.click();
+                document.body.removeChild(element);
+            }
+            document.getElementById('papers-list').addEventListener('click', function(event) {
+                if (event.target.classList.contains('export-bibtex-btn')) {
+                    const button = event.target;
+                    const data = button.dataset;
+                    const year = data.date.substring(0, 4);
+                    const bibtexKey = `arXiv:${data.id}`;
+                    const bibtexContent = `@misc{${bibtexKey},\n` +
+                                        `      title        = {${data.title}},\n` +
+                                        `      author       = {${data.authors}},\n` +
+                                        `      year         = {${year}},\n` +
+                                        `      eprint       = {${data.id}},\n` +
+                                        `      archivePrefix = {arXiv},\n` +
+                                        `      primaryClass = {${button.closest('.paper-article').dataset.categories.split(',')[0]}}\n`+
+                                        `}`;
+                    downloadFile(`${data.id}.bib`, bibtexContent);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
